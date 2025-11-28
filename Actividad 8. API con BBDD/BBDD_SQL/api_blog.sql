@@ -1,0 +1,20 @@
+CREATE DATABASE IF NOT EXISTS api_blog;
+USE api_blog;
+CREATE TABLE IF NOT EXISTS authors (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  image VARCHAR(255)
+);
+
+CREATE TABLE IF NOT EXISTS posts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  description TEXT NOT NULL,
+  category VARCHAR(255),
+  author_id INT,
+  CONSTRAINT fk_posts_author
+    FOREIGN KEY (author_id) REFERENCES authors(id)
+    ON DELETE SET NULL
+    ON UPDATE CASCADE
+);

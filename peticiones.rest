@@ -1,0 +1,35 @@
+### Crear autor
+POST http://localhost:3000/api/authors
+Content-Type: application/json
+
+{
+  "name": "Marcos Sanda Fernandez",
+  "email": "marcos.sanda@example.com",
+  "image": "https://example.com/marcos.jpg"
+}
+
+### Sacamos un listado de autores
+GET http://localhost:3000/api/authors
+
+### Obtenemos el autor por su id
+GET http://localhost:3000/api/authors/1
+
+### Creamos un post
+POST http://localhost:3000/api/posts
+Content-Type: application/json
+
+{
+  "title": "Título del post",
+  "description": "Cuerpo del post",
+  "category": "Categoría",
+  "author_id": 1
+}
+
+### Listamos los posts
+GET http://localhost:3000/api/posts
+
+### Obtenemos un post por su id
+GET http://localhost:3000/api/posts/1
+
+### Volcamos los posts de un autor
+GET http://localhost:3000/api/authors/1/posts
